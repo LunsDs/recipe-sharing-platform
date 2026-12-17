@@ -8,6 +8,9 @@
 *.db-shm
 *.db-wal
 
+# dbdiagram
+.dbdiagram/
+schema.dbdiagram
 
 # Frontend 
 dist/

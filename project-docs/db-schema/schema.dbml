@@ -1,0 +1,91 @@
+Table Users {
+    Id guid [primary key]
+    Username varchar(30) [not null, unique]
+    Email varchar(255) [not null, unique]
+    PasswordHash text [not null]
+    Bio text [not null, default: '']
+    AvatarUrl varchar(500) [null]
+    CreatedAt datetime [not null]
+
+}
+
+Table Recipes {
+  Id guid [primary key]
+  AuthorId guid [not null]
+  Title varchar(120) [not null]
+  Description text [not null]
+  ImageUrl varchar(500) [not null]
+  Category varchar(50) [null]
+  Difficulty varchar(20) [null]
+  PrepTimeMinutes int [null]
+  Servings int [not null]
+  Steps text [not null, note: 'Lista kroków jako tablica JSON']
+  CreatedAt datetime [not null]
+
+    indexes {
+        AuthorId [note: 'Szybkie pobieranie przepisów autora na jego profilu']
+        CreatedAt [note: 'Szybkie sortowanie po dacie publikacji']
+        Category [note: 'Szybkie filtrowanie katalogu']
+        Difficulty [note: 'Szybkie filtrowanie katalogu']
+    }
+}
+
+Table FavoriteRecipes {
+    UserId guid [not null]
+    RecipeId guid [not null]
+    CreatedAt datetime [not null]
+
+    indexes {
+        (UserId, RecipeId) [pk, note:  'Wspólny klucz']
+        RecipeId [note: 'Szybkie zliczanie polubień przepisu']
+    }
+    
+}
+
+Table Ingredients {
+    Id int [primary key, increment]
+    RecipeId guid [not null]
+    Name varchar(100) [not null]
+    Amount double [not null]
+    Unit varchar(30) [not null]
+
+    indexes {
+        RecipeId [note: 'Szybkie pobieranie składników usuwanie przepisu']
+        Name [note: 'Szybkie wyszukiwanie przepisu po składniku']
+    }
+  
+}
+
+Table Comments {
+    Id int [primary key, increment]
+    RecipeId guid [not null]
+    AuthorId guid [not null]
+    Content varchar(500) [not null]
+    CreatedAt datetime [not null]
+
+    indexes {
+        (RecipeId, CreatedAt) [note: 'Szybkie pobieranie komentarzy dla danego przepisu']
+        AuthorId [note: 'Szybkie operacje powiązane z autorem']
+    }
+}
+
+// Relacje 1:N (jeden do wielu)
+// 1:N - Jeden użytkownik może mieć wiele przepisów
+Ref: Recipes.AuthorId > Users.Id [delete: cascade]
+
+// 1:N - Jeden przepis może mieć wiele składników
+Ref: Ingredients.RecipeId > Recipes.Id [delete: cascade]
+
+// 1:N - Jeden przepis może mieć wiele komentarzy
+Ref: Comments.RecipeId > Recipes.Id [delete: cascade]
+
+// 1:N - Jeden użytkownik może napisać wiele komentarzy
+Ref: Comments.AuthorId > Users.Id [delete: cascade]
+
+// Relacja N:M (wiele do wielu) między Users a Recipes rozbita na tabelę łączącą FavoriteRecipes (dwie relacje 1:N)
+// 1:N - Jeden użytkownik może polubić wiele przepisów
+Ref: FavoriteRecipes.UserId > Users.Id [delete: cascade]
+
+// 1:N - Jeden przepis może być polubiony przez wielu użytkowników
+Ref: FavoriteRecipes.RecipeId > Recipes.Id [delete: cascade]
+
