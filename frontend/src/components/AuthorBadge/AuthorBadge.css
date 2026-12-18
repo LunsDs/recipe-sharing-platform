@@ -1,0 +1,70 @@
+.author-badge {
+  /* inline-flex: układa dzieci w jednym wierszu, ale sam kontener zajmuje tylko tyle szerokości, ile potrzebuje */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem; /* odstęp między avatarem a blokiem z nazwą i datą */
+}
+
+.author-badge__avatar {
+  border-radius: 50%; /* zaokrąglenie kwadratu do idealnego koła */
+}
+
+.author-badge__avatar--fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  color: black;
+  font-weight: 600;
+  border: 2px solid black;
+}
+
+.author-badge__info {
+  display: flex;
+  flex-direction: column; /* układa nazwę nad datą (w kolumnie zamiast w wierszu) */
+}
+
+.author-badge__name {
+  font-weight: 600; /* półgruby */
+}
+
+.author-badge__date {
+  font-weight: 300; /* cienki*/
+  color: grey;
+}
+
+/* Wariant mały (na karcie przepisu) */
+/* rem to jednostka względem domyślnego rozmiaru czcionki strony (zwykle 1rem = 16px, skaluje się z ustawieniami użytkownika) */
+/* spacja między klasami oznacza selektor potomka: dotyczy .author-badge__avatar znajdującego się wewnątrz .author-badge--sm */
+.author-badge--sm .author-badge__avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 0.8rem;
+}
+
+.author-badge--sm .author-badge__name {
+  font-size: 0.85rem;
+}
+
+.author-badge--sm .author-badge__date {
+  font-size: 0.75rem;
+}
+
+/* Wariant średni (na stronie szczegółów przepisu) */
+.author-badge--md {
+  gap: 0.75rem;
+}
+
+.author-badge--md .author-badge__avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+
+.author-badge--md .author-badge__name {
+  font-size: 0.95rem;
+}
+
+.author-badge--md .author-badge__date {
+  font-size: 0.82rem;
+}
