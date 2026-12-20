@@ -1,13 +1,24 @@
 .empty-state {
+  /* elementy pionowo */
   display: flex;
+ /* centrowanie zawartości */
   width: min(100%, 38rem);
   flex-direction: column;
   align-items: center;
+  /* odstęp góra/dół */
   margin: 2rem auto;
+  /* responsywne odstępy wewnętrzne */
+  /* vw, 1vw oznacza 1% szerokości ekranu */
+  /* rem, 1rem = mniej więcej 16px, ale nie zawsze */
+  /* zależy to od rozmiaru czcionki elementu głównego strony */
+  /* Rozmiar główny się zmienia, zmienia się rem */
+  /* lepiej jest robic css na rem i vw, piksele mogą być niezbyt dobre na innych urządzeniach */
   padding: clamp(2rem, 6vw, 3.5rem) 1.5rem;
+  /* obramowanie */
   border: 1px solid #e1e8df;
   border-radius: 1.25rem;
   background: #fff;
+  /* 6% to przezroczystość koloru, delikatny */
   box-shadow: 0 12px 32px rgb(34 54 38 / 6%);
   text-align: center;
 }

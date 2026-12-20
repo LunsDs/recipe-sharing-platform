@@ -1,12 +1,11 @@
 import './App.css';
-import { EmptyState } from './components/EmptyState/EmptyState';
+import { ErrorBanner } from './components/ErrorBanner/ErrorBanner';
 
 function App() {
   return (
     <main style={{ padding: 24 }}>
-      <EmptyState
-        title="Nie znaleziono przepisów"
-        description="Zmień kryteria wyszukiwania albo wróć później, aby sprawdzić nowe przepisy."
+      <ErrorBanner
+        message="Strona niezaładowana poprawnie"
       />
     </main>
   );
