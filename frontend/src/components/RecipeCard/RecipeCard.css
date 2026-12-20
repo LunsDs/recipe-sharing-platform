@@ -72,10 +72,9 @@
   color: #444444;
   font-size: 0.9rem;
   line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 5; /* ogranicza opis do maksymalnie 5 linii z wielokropkiem */
+  display: flex;
+  flex-direction: column;
   line-clamp: 5; /* to było wymagane, żeby było bez błędów robi to co powyżej */
-  -webkit-box-orient: vertical;
   overflow: hidden;
   overflow-wrap: anywhere; /* łamie bardzo długie ciągi bez spacji */
 }

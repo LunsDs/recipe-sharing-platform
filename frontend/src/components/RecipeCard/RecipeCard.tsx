@@ -49,27 +49,18 @@ export function RecipeCard({
 
             {/* Prawa kolumna: wszystkie informacje tekstowe o przepisie */}
             <div className="recipe-card__body">
-                {/* Tytuł przepisu */}
                 <h2 className="recipe-card__title">{recipe.title}</h2>
 
-                {/* Pasek metadanych, każdy element renderuje się tylko wtedy, gdy ma wartość */}
                 <div className="recipe-card__meta">
-                    {/* Kategoria */}
-                    {recipe.category && <span className="recipe-card__badge">{recipe.category}</span>}
-                    {/* Poziom trudności */}
-                    {recipe.difficulty && <span className="recipe-card__badge">{recipe.difficulty}</span>}
-                    {/* Czas przygotowania, null omija 0 */}
-                    {recipe.prepTimeMinutes !== null && (
-                        <span className="recipe-card__time">{recipe.prepTimeMinutes} min</span>
-                    )}
+                    <span className="recipe-card__badge">{recipe.category}</span>
+                    <span className="recipe-card__badge">{recipe.difficulty}</span>
+                    <span className="recipe-card__time">{recipe.prepTimeMinutes} min</span>
                 </div>
 
-                {/* Krótki opis, tylko gdy nie pusty */}
                 {recipe.description && (
                     <p className="recipe-card__description">{recipe.description}</p>
                 )}
 
-                {/* Informacje o autorze i dacie w mniejszym wariancie */}
                 {showAuthor && (
                     <AuthorBadge
                         author={recipe.author}
