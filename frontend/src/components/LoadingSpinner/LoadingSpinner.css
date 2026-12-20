@@ -1,0 +1,26 @@
+.loading-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.loading-spinner__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid #d4d4d4;
+  border-top-color: #444;
+  border-radius: 50%;
+  animation: loading-spinner-rotate 1s linear infinite;
+}
+
+@keyframes loading-spinner-rotate {
+  to {
+    transform: rotate(720deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner__icon {
+    animation-duration: 2s;
+  }
+}

@@ -1,10 +1,11 @@
 import './App.css';
+import { LoadingSpinner } from './components/LoadingSpinner/LoadingSpinner';
 
 function App() {
   return (
-    <div className="app">
-      <h1>Serwis z przepisami kulinarnymi</h1>
-    </div>
+    <main style={{ padding: 24 }}>
+      <LoadingSpinner label="Testuję spinner..." />
+    </main>
   );
 }
 
