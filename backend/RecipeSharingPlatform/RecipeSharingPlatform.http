@@ -1,6 +1,21 @@
-@RecipeSharingPlatform_HostAddress = http://localhost:5188
+@host = https://localhost:7107
 
-GET {{RecipeSharingPlatform_HostAddress}}/weatherforecast/
+### 1. Pobierz wszystkie przepisy (domyślnie od najnowszych)
+GET {{host}}/api/v1/recipes
 Accept: application/json
 
-###
+### 2. Wyszukiwanie po składniku z polskimi znakami + sortowanie po czasie rosnąco
+GET {{host}}/api/v1/recipes?search=mąka&sortBy=prepTimeMinutes&sortDir=asc
+Accept: application/json
+
+### 3. Filtrowanie po kategorii i trudności
+GET {{host}}/api/v1/recipes?category=Dessert&difficulty=Hard
+Accept: application/json
+
+### 4. Pobierz jeden przepis po ID (wklej prawdziwy id z odpowiedzi nr 1)
+GET {{host}}/api/v1/recipes/01a29558-4eea-77c6-8d5d-6b930ae97799
+Accept: application/json
+
+### 5. Nieistniejące ID (powinno zwrócić 404 Not Found)
+GET {{host}}/api/v1/recipes/00000000-0000-0000-0000-000000000000
+Accept: application/json

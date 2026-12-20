@@ -4,6 +4,8 @@ using RecipeSharingPlatform.Data.Seeding;
 using System.Text.Json.Serialization;
 using RecipeSharingPlatform.Entities.Models;
 using Microsoft.AspNetCore.Identity;
+using RecipeSharingPlatform.Services.Interfaces;
+using RecipeSharingPlatform.Services.Implementations;
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
@@ -18,8 +20,11 @@ builder.Services.AddControllers()
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Rejestracja hashera haseł
+// Rejestracja hashera haseł - intefejs IPasswordHasher implementowany przez klasę PasswordHasher
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+
+// Rejestracja serwisu — interfejs IRecipeService implementowany przez klasę RecipeService
+builder.Services.AddScoped<IRecipeService, RecipeService>();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
