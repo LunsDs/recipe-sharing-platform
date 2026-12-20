@@ -18,9 +18,6 @@
   <ItemGroup>
     <Folder Include="Controllers\" />
     <Folder Include="DTOs\" />
-    <Folder Include="Data\" />
-    <Folder Include="Entities\Models\" />
-    <Folder Include="Entities\Enums\" />
     <Folder Include="Middleware\" />
     <Folder Include="Services\" />
   </ItemGroup>
