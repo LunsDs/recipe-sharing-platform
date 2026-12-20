@@ -1,0 +1,30 @@
+.recipe-detail {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+}
+
+.recipe-detail__title {
+  margin-top: 0;
+  font-size: 2rem;
+}
+
+.recipe-detail__description {
+  color: #555;
+  line-height: 1.6;
+}
+
+.recipe-detail__heading {
+  margin-bottom: 0.5rem;
+}
+
+.recipe-detail__ingredients {
+  padding-left: 1.25rem;
+}
+
+.recipe-detail__ingredient {
+  padding-block: 0.25rem;
+}
