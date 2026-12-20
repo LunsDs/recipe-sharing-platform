@@ -1,3 +1,17 @@
+Enum RecipeCategory {
+  Breakfast
+  Lunch
+  Dinner
+  Dessert
+  Snack
+}
+
+Enum RecipeDifficulty {
+  Easy
+  Medium
+  Hard
+}
+
 Table Users {
     Id guid [primary key]
     Username varchar(30) [not null, unique]
@@ -5,7 +19,7 @@ Table Users {
     PasswordHash text [not null]
     Bio text [not null, default: '']
     AvatarUrl varchar(500) [null]
-    CreatedAt datetime [not null]
+    CreatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
 
 }
 
@@ -14,13 +28,13 @@ Table Recipes {
   AuthorId guid [not null]
   Title varchar(120) [not null]
   Description text [not null]
-  ImageUrl varchar(500) [not null]
-  Category varchar(50) [null]
-  Difficulty varchar(20) [null]
-  PrepTimeMinutes int [null]
+  ImageUrl varchar(500) [null]
+  Category RecipeCategory [not null]
+  Difficulty RecipeDifficulty [not null]
+  PrepTimeMinutes int [not null]
   Servings int [not null]
   Steps text [not null, note: 'Lista kroków jako tablica JSON']
-  CreatedAt datetime [not null]
+  CreatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
 
     indexes {
         AuthorId [note: 'Szybkie pobieranie przepisów autora na jego profilu']
@@ -33,10 +47,10 @@ Table Recipes {
 Table FavoriteRecipes {
     UserId guid [not null]
     RecipeId guid [not null]
-    CreatedAt datetime [not null]
+    CreatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
 
     indexes {
-        (UserId, RecipeId) [pk, note:  'Wspólny klucz']
+        (UserId, RecipeId) [pk, note:  'Wspólny klucz główny']
         RecipeId [note: 'Szybkie zliczanie polubień przepisu']
     }
     
@@ -61,7 +75,7 @@ Table Comments {
     RecipeId guid [not null]
     AuthorId guid [not null]
     Content varchar(500) [not null]
-    CreatedAt datetime [not null]
+    CreatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
 
     indexes {
         (RecipeId, CreatedAt) [note: 'Szybkie pobieranie komentarzy dla danego przepisu']
