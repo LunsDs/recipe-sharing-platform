@@ -1,8 +1,8 @@
 import type { AuthorSummary } from "./user";
 
 // Dozwolone kategorie, poziomy trudności i opcje sortowania
-export type RecipeCategory = 'Śniadanie' | 'Obiad' | 'Kolacja' | 'Deser' | 'Przekąska';
-export type RecipeDifficulty = 'Łatwy' | 'Średni' | 'Trudny';
+export type RecipeCategory = 'Breakfast' | 'Lunch' | 'Dinner' | 'Dessert' | 'Snack';
+export type RecipeDifficulty = 'Easy' | 'Medium' | 'Hard';
 export type RecipeSortBy = 'createdAt' | 'prepTimeMinutes';
 export type SortDirection = 'asc' | 'desc';
 
@@ -14,7 +14,7 @@ export interface Ingredient {
     unit: string;
 }
 
-// Składnik z formularza przed zapisem (jeszcze bez id z bazy) (Omit kopiuje typ Ingredient i pomija w nim pole 'id')
+// Składnik z formularza przed zapisem (jeszcze bez id z bazy) (Omit kopiuje typ Ingredient i pomija w nim pole 'id', tworząc w ten sposób nowy typ obiektowy)
 export type IngredientInput = Omit<Ingredient, 'id'>;
 
 // Pełny przepis pobierany z API
@@ -22,10 +22,10 @@ export interface Recipe {
     id: string;
     title: string;
     description: string;
-    imageUrl: string;
-    category: RecipeCategory | null;
-    difficulty: RecipeDifficulty | null;
-    prepTimeMinutes: number | null;
+    imageUrl: string | null;
+    category: RecipeCategory;
+    difficulty: RecipeDifficulty;
+    prepTimeMinutes: number;
     servings: number;
     createdAt: Date;
     author: AuthorSummary;
@@ -38,10 +38,10 @@ export interface Recipe {
 export interface RecipeMetaInput {
     title: string;
     description: string;
-    imageUrl: string;
+    imageUrl: string | null;
     category: RecipeCategory | '';
     difficulty: RecipeDifficulty | '';
-    prepTimeMinutes: number | null;
+    prepTimeMinutes: number;
     servings: number;
 }
 
