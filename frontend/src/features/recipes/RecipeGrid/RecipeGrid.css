@@ -1,0 +1,5 @@
+.recipe-grid {
+  display: flex;
+  flex-direction: column; /* poziome paski RecipeCard układane jeden pod drugim */
+  gap: 1rem;
+}

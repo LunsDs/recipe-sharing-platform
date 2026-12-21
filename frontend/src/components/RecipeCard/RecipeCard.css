@@ -1,0 +1,87 @@
+.recipe-card {
+  display: flex;
+  flex-direction: row; /* poziomy pasek: zdjęcie po lewej, treść po prawej */
+  height: 240px; 
+  background-color: white;
+  border: 1px solid #d4d4d4;
+  border-radius: 10px;
+  overflow: hidden; /* przycina rogi zdjęcia do border-radius karty */
+  cursor: pointer;
+}
+
+/* Kontener zdjęcia / placeholdera po lewej */
+.recipe-card__media {
+  width: 240px;
+  height: 100%;
+  flex-shrink: 0; /* blokuje zwężanie zdjęcia przy długim opisie */
+  border-right: 1px solid #d4d4d4;
+}
+
+.recipe-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* wypełnia kadr bez rozciągania proporcji */
+}
+
+.recipe-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: grey;
+  font-size: 0.9rem;
+}
+
+/* prawa strona opisowa */
+.recipe-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 1.25rem;
+  flex: 1; /* zajmuje całą pozostałą szerokość na prawo od zdjęcia */
+}
+
+.recipe-card__title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.recipe-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.recipe-card__badge {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid #d4d4d4;
+  border-radius: 999px; /* super zaokrąglenie */
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.recipe-card__time {
+  color: #444444;
+  font-size: 0.85rem;
+}
+/* generalnie webkit jest przestarzały ale nie znalazłem lepszej alternatywy*/
+.recipe-card__description {
+  margin: 0;
+  color: #444444;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  line-clamp: 5; /* to było wymagane, żeby było bez błędów robi to co powyżej */
+  overflow: hidden;
+  overflow-wrap: anywhere; /* łamie bardzo długie ciągi bez spacji */
+}
+
+/*AuthorBadge do prawego rogu */
+.recipe-card__body .author-badge {
+  margin-top: auto;
+  margin-left: auto;
+  padding-right: 0.5rem;
+}

@@ -1,0 +1,9 @@
+.recipes-page {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.recipes-page__title {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+}
