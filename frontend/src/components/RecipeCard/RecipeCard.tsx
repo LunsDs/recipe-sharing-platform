@@ -1,5 +1,6 @@
 import type { Recipe } from '../../types/recipe';
 import { AuthorBadge } from '../AuthorBadge/AuthorBadge';
+import { RecipeCategoryLabels, RecipeDifficultyLabels } from '../../constants/recipeLabels';
 import './RecipeCard.css';
 
 interface RecipeCardProps {
@@ -52,8 +53,8 @@ export function RecipeCard({
                 <h2 className="recipe-card__title">{recipe.title}</h2>
 
                 <div className="recipe-card__meta">
-                    <span className="recipe-card__badge">{recipe.category}</span>
-                    <span className="recipe-card__badge">{recipe.difficulty}</span>
+                    <span className="recipe-card__badge">{RecipeCategoryLabels[recipe.category]}</span>
+                    <span className="recipe-card__badge">{RecipeDifficultyLabels[recipe.difficulty]}</span>
                     <span className="recipe-card__time">{recipe.prepTimeMinutes} min</span>
                 </div>
 
