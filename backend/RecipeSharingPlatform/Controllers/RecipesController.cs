@@ -33,10 +33,7 @@ public class RecipesController : ControllerBase
     public async Task<ActionResult<RecipeDto>> GetById([FromRoute] Guid id)
     {
         var recipe = await _recipeService.GetByIdAsync(id);
-        if (recipe == null)
-        {
-            return NotFound(new { status = 404, message = "Nie znaleziono przepisu." });
-        }
         return Ok(recipe);
+       
     }
 }

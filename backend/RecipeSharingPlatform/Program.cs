@@ -6,6 +6,7 @@ using RecipeSharingPlatform.Entities.Models;
 using Microsoft.AspNetCore.Identity;
 using RecipeSharingPlatform.Services.Interfaces;
 using RecipeSharingPlatform.Services.Implementations;
+using RecipeSharingPlatform.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
@@ -44,6 +45,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+// Użycie własnego middlewara do przechwytywania wyrzuconych (throw) błedów aplikacji (Exceptions) i zamieniania ich na HTTP response z JSON-em w środku którego znajdują się status, wiadomość oraz opcjonalne pozostałe errory.
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.UseHttpsRedirection();
 

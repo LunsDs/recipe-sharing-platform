@@ -19,5 +19,5 @@ public interface IRecipeService
         string? sortDir);
 
     // metoda obsługująca klikniecie w konkretny przepis 
-    Task<RecipeDto?> GetByIdAsync(Guid id);
+    Task<RecipeDto> GetByIdAsync(Guid id);
 }
