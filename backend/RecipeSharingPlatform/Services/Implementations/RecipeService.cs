@@ -5,6 +5,7 @@ using RecipeSharingPlatform.DTOs.Users;
 using RecipeSharingPlatform.Entities.Enums;
 using RecipeSharingPlatform.Entities.Models;
 using RecipeSharingPlatform.Services.Interfaces;
+using RecipeSharingPlatform.Exceptions;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace RecipeSharingPlatform.Services.Implementations;
@@ -51,7 +52,7 @@ public class RecipeService : IRecipeService
             IsFavorite = false
         };
     }
-    public async Task<RecipeDto?> GetByIdAsync(Guid id)
+    public async Task<RecipeDto> GetByIdAsync(Guid id)
     {
         var recipe = await _DbContext.Recipes
             .AsNoTracking()
@@ -61,7 +62,8 @@ public class RecipeService : IRecipeService
 
         if(recipe == null)
         {
-            return null;
+            // throw automatycznie przerwya działanie serwisu i kontrolera i wyrzuca błąd,  a ExceptionHandlingMiddleware go łapie i zamienia na odpowiedź HTTP.
+            throw new ApiException(404, "Nie znaleziono przepisu");
         }
 
         return MapToDto(recipe);
@@ -74,11 +76,15 @@ public class RecipeService : IRecipeService
             .Include(r => r.Author)
             .Include(r => r.Ingredients);
 
+        // Jeżeli użytkownik wybrał kategorie:
+        // Dodanie do zapytania przepisów które mają tą samą categorie która zozstała wybrana przez użytkownika
         if (category.HasValue)
         {
             query = query.Where(r => r.Category == category.Value);
         }
 
+        // Jeżeli użytkownik wybrał poziom trudności:
+        // Dodanie do zapytania przepisów które mają ten sam poziom trudności który zozstał wybrany przez użytkownika
         if (difficulty.HasValue)
         {
             query = query.Where(r => r.Difficulty == difficulty.Value);
